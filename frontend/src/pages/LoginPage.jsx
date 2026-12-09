@@ -36,7 +36,7 @@ export default function LoginPage() {
         </Typography.Title>
         <Typography.Paragraph type="secondary">Retrouvez vos tâches et celles de votre équipe.</Typography.Paragraph>
         {error && <Alert type="error" title={error} showIcon style={{ marginBottom: 16 }} role="alert" />}
-        <Form layout="vertical" onFinish={onFinish} requiredMark={false} onValuesChange={() => error && setError(null)}>
+        <Form layout="vertical" noValidate onFinish={onFinish} requiredMark={false} onValuesChange={() => error && setError(null)}>
           <Form.Item name="email" label="Adresse e-mail" rules={[rules.required("L'adresse e-mail est obligatoire."), rules.email]}>
             <Input prefix={<MailOutlined />} type="email" autoComplete="email" placeholder="nom@domaine.fr" size="large" />
           </Form.Item>

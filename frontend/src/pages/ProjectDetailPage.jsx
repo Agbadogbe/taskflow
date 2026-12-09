@@ -114,7 +114,7 @@ function Members({ project, onChange }) {
     <Flex vertical gap={16}>
       {isAdmin && (
         <Card size="small" title="Ajouter un membre">
-          <Form form={form} layout="inline" onFinish={add} initialValues={{ role: 'member' }} style={{ rowGap: 8 }}>
+          <Form form={form} layout="inline" noValidate onFinish={add} initialValues={{ role: 'member' }} style={{ rowGap: 8 }}>
             <Form.Item name="email" rules={[rules.required("L'adresse e-mail est obligatoire."), rules.email]} style={{ flex: '1 1 240px' }}>
               <Input placeholder="Adresse e-mail d'un compte TaskFlow" type="email" />
             </Form.Item>

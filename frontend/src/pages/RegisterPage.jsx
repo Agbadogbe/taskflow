@@ -36,7 +36,7 @@ export default function RegisterPage() {
         <Typography.Title level={3} style={{ marginTop: 0 }}>
           Créer un compte
         </Typography.Title>
-        <Form form={form} layout="vertical" onFinish={onFinish} requiredMark={false}>
+        <Form form={form} layout="vertical" noValidate onFinish={onFinish} requiredMark={false}>
           <Form.Item name="name" label="Nom" rules={[rules.required('Le nom est obligatoire.'), rules.max(100, 'Le nom')]}>
             <Input prefix={<UserOutlined />} autoComplete="name" placeholder="Prénom Nom" size="large" />
           </Form.Item>

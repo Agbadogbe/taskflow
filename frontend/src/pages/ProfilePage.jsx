@@ -70,7 +70,7 @@ export default function ProfilePage() {
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={12}>
           <Card title="Informations personnelles">
-            <Form form={profileForm} layout="vertical" onFinish={saveProfile} requiredMark={false}>
+            <Form form={profileForm} layout="vertical" noValidate onFinish={saveProfile} requiredMark={false}>
               <Form.Item name="name" label="Nom" rules={[rules.required('Le nom est obligatoire.'), rules.max(100, 'Le nom')]}>
                 <Input autoComplete="name" />
               </Form.Item>
