@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Avatar, Button, Drawer, Dropdown, Flex, Grid, Layout, Menu, Typography } from 'antd';
+import { Suspense, useState } from 'react';
+import { Avatar, Button, Drawer, Dropdown, Flex, Grid, Layout, Menu, Skeleton, Typography } from 'antd';
 import {
   AppstoreOutlined,
   DashboardOutlined,
@@ -99,7 +99,9 @@ export default function AppLayout() {
           </Flex>
         </Layout.Header>
         <Layout.Content className="app-content">
-          <Outlet />
+          <Suspense fallback={<Skeleton active />}>
+            <Outlet />
+          </Suspense>
         </Layout.Content>
       </Layout>
       <Drawer
