@@ -1,0 +1,149 @@
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #f4f5f7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-sider {
+  border-right: 1px solid #e6e8ec;
+  position: sticky !important;
+  top: 0;
+  height: 100vh;
+}
+
+.app-brand {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.app-nav {
+  padding: 8px;
+  border-inline-end: none !important;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e6e8ec;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+}
+
+.app-avatar {
+  background: #e3e8f8;
+  color: #2f4fb5;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.app-content {
+  padding: 24px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 767px) {
+  .app-content {
+    padding: 16px 12px;
+  }
+  .app-header {
+    padding: 0 12px !important;
+  }
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #2f4fb5;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.logo span {
+  color: #1c2340;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.stat-card .ant-card-body {
+  padding: 16px 20px;
+}
+
+.stat-value {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card--danger .stat-value {
+  color: #c8382f;
+}
+
+.row-overdue > td:first-child {
+  box-shadow: inset 3px 0 0 #c8382f;
+}
+
+.task-card--overdue {
+  border-left: 3px solid #c8382f;
+}
+
+.filters .ant-select,
+.filters .ant-picker {
+  min-width: 150px;
+}
+
+.project-card .ant-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.comment {
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f1f3;
+}
+
+.comment:last-child {
+  border-bottom: none;
+}
