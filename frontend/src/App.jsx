@@ -31,10 +31,12 @@ function RequireAuth({ children }) {
   return children;
 }
 
+/** Pages publiques : une fois connecté, on repart vers la page demandée avant la connexion (sinon le tableau de bord). */
 function GuestOnly({ children }) {
   const { isLoggedIn, checking } = useAuth();
+  const location = useLocation();
   if (checking) return null;
-  return isLoggedIn ? <Navigate to="/" replace /> : children;
+  return isLoggedIn ? <Navigate to={location.state?.from ?? '/'} replace /> : children;
 }
 
 export default function App() {
