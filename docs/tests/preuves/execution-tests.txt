@@ -1,0 +1,23 @@
+✔ ST-01 lecture de la tâche personnelle d'un autre -> 404 (285.0981ms)
+✔ ST-02 modification de la tâche d'un autre -> 404 et tâche inchangée (11.1018ms)
+✔ ST-03 suppression de la tâche d'un autre membre du projet -> 403 et tâche conservée (6.7676ms)
+✔ ST-04 consultation d'un projet dont on n'est pas membre -> 404 (4.6189ms)
+✔ ST-05 injection SQL dans la recherche -> aucune tâche révélée (7.4494ms)
+✔ UT-09 droits : le créateur peut modifier sa tâche (1.6459ms)
+✔ UT-10 droits : le responsable (simple membre) ne peut pas supprimer la tâche (0.4122ms)
+✔ UT-01 isOverdue : échéance passée et tâche non terminée -> en retard (2.3172ms)
+✔ UT-02 isOverdue : tâche terminée -> pas en retard (0.4129ms)
+✔ UT-03 isOverdue : tâche sans échéance -> pas en retard (0.2646ms)
+✔ UT-04 isOverdue : échéance aujourd'hui -> pas en retard (0.2477ms)
+✔ UT-05 isRealDate : 30 février -> date refusée (3.7966ms)
+✔ UT-06 validation tâche : titre vide -> refusé (9.3088ms)
+✔ UT-07 validation tâche : priorité inconnue -> refusée (0.8195ms)
+✔ UT-08 validation inscription : mot de passe de 7 caractères -> refusé (1.8515ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1482.1897

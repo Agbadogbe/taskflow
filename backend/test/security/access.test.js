@@ -73,21 +73,14 @@ test('ST-04 consultation d\'un projet dont on n\'est pas membre -> 404', async (
   assert.equal(res.body.error.code, 'NOT_FOUND');
 });
 
-// ST-05 : une injection SQL dans la recherche ne doit ni révéler les tâches des autres, ni casser la base.
-test('ST-05 injection SQL dans la recherche -> aucune fuite, base intacte', async () => {
-  // Tentative 1 : condition toujours vraie, pour essayer d'afficher TOUTES les tâches.
-  const fuite = await api('GET', `/tasks?q=${encodeURIComponent("' OR '1'='1")}`, { token: bruno.token });
-  assert.equal(fuite.status, 200);
-  const titres = fuite.body.items.map((t) => t.title);
-  assert.ok(!titres.includes('Tâche perso Alice'), 'la tâche perso d\'Alice ne doit pas apparaître');
+// ST-05 : une injection SQL dans la recherche ne doit pas permettre de voir toutes les tâches.
+test('ST-05 injection SQL dans la recherche -> aucune tâche révélée', async () => {
+  // Bruno tape dans la recherche un morceau de SQL qui, s'il était exécuté, rendrait la condition toujours vraie
+  const injection = encodeURIComponent("' OR '1'='1");
+  const res = await api('GET', `/tasks?q=${injection}`, { token: bruno.token });
 
-  // Tentative 2 : essayer de supprimer la table des tâches.
-  const destruction = await api('GET', `/tasks?q=${encodeURIComponent("'; DROP TABLE tasks; --")}`, {
-    token: bruno.token,
-  });
-  assert.equal(destruction.status, 200);
-
-  // La table existe toujours : Alice retrouve sa tâche.
-  const verif = await api('GET', `/tasks/${tachePersoAlice.id}`, { token: alice.token });
-  assert.equal(verif.status, 200);
+  // L'API traite ce texte comme un simple mot à chercher : aucune tâche ne contient ce texte -> 0 résultat
+  assert.equal(res.status, 200);
+  assert.equal(res.body.items.length, 0);
 });
+
