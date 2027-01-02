@@ -55,6 +55,7 @@ frontend/
     projects/       formulaire de projet
     pages/          une page par route
     components/     mise en page, en-têtes, erreurs
+e2e/                tests de bout en bout (Playwright) : npm run setup:e2e puis npm run test:e2e
 docs/API.md         documentation de l'API
 ```
 

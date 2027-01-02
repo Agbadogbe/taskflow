@@ -1,0 +1,16 @@
+{
+  "name": "taskflow-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TaskFlow - tests de bout en bout (Playwright)",
+  "type": "module",
+  "scripts": {
+    "browsers": "playwright install chromium",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
