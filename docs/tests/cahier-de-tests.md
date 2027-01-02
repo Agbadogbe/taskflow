@@ -224,8 +224,8 @@ Ces tests lancent la vraie API sur une base en mémoire et envoient de vraies re
 Ces tests pilotent un vrai navigateur (Chromium, avec [Playwright](https://playwright.dev)) sur l'application complète : interface compilée, API et base SQLite. Ils refont les parcours d'un utilisateur, du clic jusqu'à l'enregistrement en base.
 
 **Lancer les tests :** `npm run setup` et `npm run setup:e2e` (une seule fois), puis `npm run test:e2e`. Rapport détaillé : `npm --prefix e2e run report`.
-**Environnement d'exécution :** macOS, Node.js 26.12.1, Playwright 1.66.1, base SQLite en mémoire, port 3100.
-**Preuve d'exécution :** [preuves/execution-tests-e2e.txt](preuves/execution-tests-e2e.txt).
+**Environnement d'exécution :** macOS, Node.js 26.12.1, Playwright 1.66.1, base SQLite en mémoire, port 3100. Exécutés aussi sous Windows Server 2025 (Node.js 24.24.0) avec GitHub Actions.
+**Preuves d'exécution :** [preuves/execution-tests-e2e.txt](preuves/execution-tests-e2e.txt) (macOS) et [preuves/execution-tests-e2e-windows.txt](preuves/execution-tests-e2e-windows.txt) (Windows).
 **Préconditions communes :** chaque test crée ses propres comptes (adresses e-mail uniques) ; les tests sont indépendants et leur ordre n'a pas d'importance. Les données de départ sont créées par l'API, le parcours testé passe toujours par l'interface.
 
 ### E2E-01 — Inscription
