@@ -1,0 +1,24 @@
+name: Tests Windows
+
+on:
+  push:
+    branches: [test-windows]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Tests de l'API et E2E sous Windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm run setup
+      - run: npm run setup:e2e
+      - run: npm test
+      - run: npm run test:e2e
