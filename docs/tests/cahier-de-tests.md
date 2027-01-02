@@ -6,7 +6,7 @@
 | Tests de sécurité (contrôle d'accès) | Maitriya | ST-01 à ST-05 | `backend/test/security/access.test.js` |
 | Tests de sécurité (authentification) | Melina | ST-06 à ST-10 | *à compléter* |
 | Tests d'intégration | Melina | IT-01 à IT-10 | *à compléter* |
-| Tests E2E ou de performance | Imhotep | *à compléter* | *à compléter* |
+| Tests E2E | Imhotep | E2E-01 à E2E-10 | `e2e/tests/` |
 
 **Lancer les tests :** `npm test` à la racine du projet (couverture : `npm --prefix backend run test:coverage`).
 **Environnement d'exécution :** Windows 11, Node.js 24.12.0, base SQLite en mémoire (données de test créées par les tests, séparées des données réelles).
@@ -219,6 +219,131 @@ Ces tests lancent la vraie API sur une base en mémoire et envoient de vraies re
 
 *À compléter.*
 
-## 5. Tests E2E ou de performance (Imhotep)
+## 5. Tests E2E (Imhotep)
 
-*À compléter.*
+Ces tests pilotent un vrai navigateur (Chromium, avec [Playwright](https://playwright.dev)) sur l'application complète : interface compilée, API et base SQLite. Ils refont les parcours d'un utilisateur, du clic jusqu'à l'enregistrement en base.
+
+**Lancer les tests :** `npm run setup` et `npm run setup:e2e` (une seule fois), puis `npm run test:e2e`. Rapport détaillé : `npm --prefix e2e run report`.
+**Environnement d'exécution :** macOS, Node.js 26.12.1, Playwright 1.66.1, base SQLite en mémoire, port 3100.
+**Preuve d'exécution :** [preuves/execution-tests-e2e.txt](preuves/execution-tests-e2e.txt).
+**Préconditions communes :** chaque test crée ses propres comptes (adresses e-mail uniques) ; les tests sont indépendants et leur ordre n'a pas d'importance. Les données de départ sont créées par l'API, le parcours testé passe toujours par l'interface.
+
+### E2E-01 — Inscription
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier qu'une personne peut créer son compte et arrive directement connectée sur son tableau de bord |
+| Préconditions | Aucune |
+| Données | Nom « Alice Martin », adresse e-mail unique, mot de passe de 13 caractères saisi deux fois |
+| Étapes | 1. Ouvrir `/register` — 2. Remplir le formulaire — 3. Cliquer sur « Créer mon compte » |
+| Résultat attendu | Message « Compte créé, bienvenue sur TaskFlow ! » ; page `/` avec le titre « Bonjour Alice » |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-01 » |
+
+### E2E-02 — Connexion avec un mauvais mot de passe
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier qu'un mauvais mot de passe est refusé avec un message clair |
+| Préconditions | Compte d'Alice existant |
+| Données | E-mail d'Alice, mot de passe `mauvais-mot-de-passe` |
+| Étapes | 1. Ouvrir `/login` — 2. Saisir l'e-mail et le mauvais mot de passe — 3. Cliquer sur « Se connecter » |
+| Résultat attendu | Message « Adresse e-mail ou mot de passe incorrect. » ; on reste sur `/login` |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-02 » |
+
+### E2E-03 — Déconnexion
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier que la déconnexion ferme vraiment la session, même après rechargement |
+| Préconditions | Alice connectée |
+| Données | Compte d'Alice |
+| Étapes | 1. Menu du compte → « Se déconnecter » — 2. Ouvrir directement `/tasks` |
+| Résultat attendu | Redirection vers `/login` après chacune des deux étapes ; page « Connexion » affichée |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-03 » |
+
+### E2E-04 — Page privée demandée sans session
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier qu'une page privée exige une connexion, puis qu'on revient à la page demandée |
+| Préconditions | Compte d'Alice avec la tâche « Relire le contrat » ; personne n'est connecté |
+| Données | Adresse `/tasks/:id` de la tâche |
+| Étapes | 1. Ouvrir `/tasks/:id` — 2. Se connecter sur la page affichée |
+| Résultat attendu | Redirection vers `/login`, puis retour sur `/tasks/:id` avec le titre « Relire le contrat » |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-04 » |
+
+### E2E-05 — Création d'une tâche
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier qu'une tâche créée par le formulaire est bien enregistrée |
+| Préconditions | Alice connectée, sans tâche |
+| Données | Titre « Préparer la démo client », priorité élevée |
+| Étapes | 1. Cliquer sur « Nouvelle tâche » — 2. Remplir le titre et la priorité — 3. Cliquer sur « Créer la tâche » — 4. Recharger sur `/tasks` |
+| Résultat attendu | Message « Tâche créée. » ; la ligne affiche le titre, « Élevée » et « À faire » |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-05 » |
+
+### E2E-06 — Tâche terminée et tableau de bord
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier que terminer une tâche met à jour les indicateurs du tableau de bord |
+| Préconditions | Alice connectée avec 2 tâches à faire |
+| Données | Tâche « Envoyer la facture » |
+| Étapes | 1. Lire les indicateurs — 2. Dans « Tâches », passer la tâche à « Terminée » — 3. Revenir au tableau de bord |
+| Résultat attendu | « À faire » passe de 2 à 1, « Terminées » de 0 à 1 ; « 1 terminée sur 2 » affiché |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-06 » |
+
+### E2E-07 — Recherche et filtre combinés
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier que la recherche et le filtre de priorité se combinent, puis se réinitialisent |
+| Préconditions | Alice connectée avec 3 tâches : « Rapport annuel » (élevée), « Rapport de stage » (basse), « Réserver la salle » (élevée) |
+| Données | Recherche `rapport`, priorité « Élevée » |
+| Étapes | 1. Rechercher `rapport` — 2. Filtrer sur « Élevée » — 3. Cliquer sur « Réinitialiser » |
+| Résultat attendu | 2 tâches, puis 1 seule (« Rapport annuel »), puis de nouveau 3 |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-07 » |
+
+### E2E-08 — Suppression avec confirmation
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier qu'annuler conserve la tâche et que confirmer la supprime |
+| Préconditions | Alice connectée, sur la page de sa tâche |
+| Données | « Tâche à supprimer » |
+| Étapes | 1. « Supprimer » puis « Annuler », recharger — 2. « Supprimer » puis confirmer — 3. Rouvrir l'adresse de la tâche |
+| Résultat attendu | 1. La tâche est toujours là — 2. Message « Tâche supprimée. » et liste vide — 3. « Tâche introuvable. » |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-08 » |
+
+### E2E-09 — Projet partagé
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier qu'un membre ajouté à un projet le voit, sans pouvoir l'administrer |
+| Préconditions | Comptes d'Alice et de Bruno, chacun dans son propre navigateur |
+| Données | Projet « Refonte du site », e-mail de Bruno, rôle « Membre » |
+| Étapes | 1. Alice crée le projet et ajoute Bruno — 2. Bruno se connecte et ouvre le projet |
+| Résultat attendu | « Membres (2) » chez Alice et Bruno ; Bruno n'a ni le bouton « Supprimer » ni le formulaire « Ajouter un membre » |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-09 » |
+
+### E2E-10 — Tâche attribuée à un collègue
+| Champ | Contenu |
+|---|---|
+| Objectif | Vérifier que l'avancement et le commentaire du responsable sont visibles par l'auteur de la tâche |
+| Préconditions | Projet « Lancement » d'Alice, dont Bruno est membre ; tâche « Rédiger le communiqué » attribuée à Bruno |
+| Données | Statut « En cours », commentaire « Première version prête ce soir. » |
+| Étapes | 1. Bruno ouvre la tâche, change le statut et publie le commentaire — 2. Alice ouvre la même tâche |
+| Résultat attendu | Alice voit le statut « En cours » et le commentaire signé Bruno |
+| Résultat obtenu | Conforme au résultat attendu |
+| Statut | ✅ Réussi (02/01/2027) |
+| Preuve | `execution-tests-e2e.txt` — ligne « E2E-10 » |

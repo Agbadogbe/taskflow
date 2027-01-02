@@ -1,0 +1,23 @@
+
+> taskflow@1.0.0 test:e2e
+> npm --prefix e2e test --workers=1
+
+
+> taskflow-e2e@1.0.0 test
+> playwright test
+
+
+Running 10 tests using 3 workers
+
+  ✓   1 [chromium] › tests/auth.spec.js:5:1 › E2E-01 inscription -> compte créé et tableau de bord affiché (711ms)
+  ✓   4 [chromium] › tests/auth.spec.js:18:1 › E2E-02 connexion avec un mauvais mot de passe -> message d'erreur et accès refusé (245ms)
+  ✓   5 [chromium] › tests/auth.spec.js:28:1 › E2E-03 déconnexion -> la session est fermée, même après rechargement (1.5s)
+  ✓   2 [chromium] › tests/tasks.spec.js:5:1 › E2E-05 création d'une tâche -> visible dans la liste, même après rechargement (2.6s)
+  ✓   3 [chromium] › tests/projects.spec.js:5:1 › E2E-09 projet partagé -> le membre ajouté voit le projet sans pouvoir l'administrer (2.8s)
+  ✓   6 [chromium] › tests/auth.spec.js:41:1 › E2E-04 page privée sans session -> connexion puis retour à la page demandée (1.0s)
+  ✓   7 [chromium] › tests/tasks.spec.js:23:1 › E2E-06 tâche passée à « Terminée » -> indicateurs du tableau de bord à jour (1.7s)
+  ✓   9 [chromium] › tests/tasks.spec.js:42:1 › E2E-07 recherche et filtre de priorité combinés -> seule la bonne tâche reste (2.5s)
+  ✓   8 [chromium] › tests/projects.spec.js:35:1 › E2E-10 tâche attribuée -> le responsable l'avance et commente, l'auteur le voit (4.4s)
+  ✓  10 [chromium] › tests/tasks.spec.js:65:1 › E2E-08 suppression -> annuler conserve la tâche, confirmer la supprime (4.1s)
+
+  10 passed (12.0s)
